@@ -2,47 +2,62 @@
 
 # Banc d'évaluation de petits modèles
 
-**Les mêmes 28 questions pour chaque petit modèle de langage, notées par des règles fixes, sans juge humain ni LLM-juge.** Construit pour choisir le modèle d'un agent qui tourne sur un casque de réalité virtuelle ou un téléphone.
+**Les mêmes 28 questions pour chaque petit modèle de langage (SLM), notées par des règles fixes, sans juge humain ni juge LLM.** Construit pour choisir le modèle d'un agent qui tourne sur un casque de réalité virtuelle ou un téléphone.
 
-![Un run enregistré (Gemma 4 8B) : l'arbre du modèle face à la référence en 3D, puis une chaîne causale (version anglaise)](docs/demo.webp)
+> **Dépôt vitrine.** Le code, le jeu complet de questions et les résultats sont privés, dans le dépôt de l'école. Cette page décrit le banc ; l'aperçu ci-dessous montre quelques intitulés de questions et scores de séries enregistrées.
+>
+> **État.** Construit pour un stage d'été 2026 : 146 séries enregistrées du 1er au 10 août 2026. Depuis le 16 novembre 2026, seul Gemma 4 8B est installé sur le serveur de modèles partagé : le petit modèle visé (LFM2.5-1.2B) ne tourne plus.
 
-<details><summary>Version française</summary>
+![Une série enregistrée (Gemma 4 8B) : l'arbre du modèle face à la référence en 3D, puis une chaîne causale](docs/demo.fr.webp)
 
-![Un run enregistré (Gemma 4 8B) : l'arbre du modèle face à la référence en 3D, puis une chaîne causale](docs/demo.fr.webp)
+*Interface en français ; les questions et les nœuds des graphes restent en anglais, comme dans le cours.*
+
+<details><summary>Interface en anglais</summary>
+
+![A recorded run (Gemma 4 8B): the model's tree and the reference side by side in 3D, then a causal chain](docs/demo.webp)
 
 </details>
 
-*Un run enregistré sur le vrai banc (aucun modèle lancé) : graphes 3D des réponses du modèle face à la référence, rejeu, puis comparaison avec un autre run.*
+*Une série enregistrée sur le vrai banc, ouverte en rejeu (aucun modèle lancé) : la grille des résultats, la réponse du modèle et la référence en graphes 3D, puis une chaîne causale.*
 
-## Ce qu'on fait avec
+## Fonctions
 
-- **Grille des résultats.** Tous les runs enregistrés, question par question, dans une seule grille. Les questions du prochain run se cochent dans la même grille.
-- **Trois réglages.** Le modèle, le matériel visé et le prompt système. Le matériel fixe la taille de contexte ; les appareils où le modèle ne tient pas sont barrés.
-- **Jeu de questions.** 5 arbres d'indicateurs de performance, 6 chaînes causales, 17 QCM sur le cours, avec recherche dans ce cours (RAG).
-- **Vérifications.** Chaque réponse est validée contre un schéma, puis vérifiée : structure de l'arbre ou de la chaîne, transitions autorisées entre types de nœuds, lettre exacte pour les QCM. Score principal : questions entièrement correctes.
-- **Rejouer, comparer.** Un run s'ouvre dans un panneau latéral : rejouer ses réponses enregistrées question par question, le comparer à un autre run ou reprendre ses réglages. Un run en cours remplit sa propre colonne à chaque question notée.
-- **Détail.** Chaque question s'ouvre sur la réponse du modèle et la référence en graphes 3D (on les tourne, un nœud touché donne son nom ; 2D au choix), puis les vérifications échouées et la sortie brute. Les prompts système sont enregistrés en versions par famille ; une modification non enregistrée est signalée dans le nom du run.
+- **Grille des résultats.** Toutes les séries enregistrées, question par question, dans une seule grille. Les questions de la prochaine série se cochent dans la même grille.
+- **Rejouer, comparer.** Une série s'ouvre dans un panneau latéral : rejouer ses réponses enregistrées question par question, la comparer à une autre série ou reprendre ses réglages. Une série en cours remplit sa propre colonne à chaque question notée.
+- **Détail.** Chaque question s'ouvre sur la réponse du modèle et la référence en graphes 3D (on les tourne, un nœud touché donne son nom ; 2D au choix), puis les vérifications échouées et la sortie brute.
+- **Versions des consignes.** Les consignes système sont enregistrées en versions par famille de questions ; une modification non enregistrée est signalée dans le nom de la série.
+
+## Méthode
+
+- **Questions.** 28 en trois familles : 5 arbres d'indicateurs de performance, 6 chaînes causales, 17 QCM sur le cours, avec recherche dans ce cours (RAG).
+- **Réglages.** Le modèle, le matériel visé (casque Quest 3, smartphone 8 ou 12 Go, portable 16 Go, poste 32 Go, serveur) et la consigne système. Le matériel fixe la taille de contexte ; les appareils où le modèle ne tient pas sont barrés.
+- **Vérifications.** Chaque réponse est validée contre un schéma, puis vérifiée : structure de l'arbre ou de la chaîne, transitions autorisées entre types de nœuds, lettre exacte pour les QCM.
+- **Score.** Score principal : nombre de questions entièrement correctes.
 
 ## Architecture
 
-![Architecture du banc : le navigateur lance une série sur le serveur de l'école ; le banc cherche dans l'index du cours pour les QCM, interroge le modèle servi par Ollama, note la réponse JSON par des règles fixes, enregistre le résultat et affiche chaque question en direct](docs/architecture.svg)
-
-<details><summary>Diagramme en français</summary>
-
 ![Architecture du banc : le navigateur lance une série sur le serveur de l'école ; le banc cherche dans l'index du cours pour les QCM, interroge le modèle servi par Ollama, note la réponse JSON par des règles fixes, enregistre le résultat et affiche chaque question en direct](docs/architecture.fr.svg)
+
+<details><summary>Diagramme en anglais</summary>
+
+![Bench architecture: the browser starts a run on the school server; the bench searches the course index for multiple-choice questions, asks the model served by Ollama, scores the JSON answer with fixed rules, stores the result and shows each question live](docs/architecture.svg)
 
 </details>
 
 ## Déploiement
 
-- **Hébergement.** Conteneur Docker sur un serveur de l'école, joignable seulement par le VPN de l'école, en service continu depuis juillet 2026.
-- **Modèles.** Le serveur Ollama partagé de l'école, sur processeur en août 2026 et sur GPU le 16 novembre 2026 ; ses latences ne disent rien d'un casque. Le 16 novembre, seul Gemma 4 8B était installé : Gemma 4 26B et LFM2.5-1.2B sont proposés mais ne tournent plus.
-- **Usage.** Fait pour un stage d'été encadré dans une école d'ingénieurs ; 146 séries enregistrées du 1er au 10 août 2026.
-- **Pas encore fait.** Archiver le texte exact du prompt avec chaque série, répéter une question pour mesurer la variance, garder la sortie brute des échecs complets.
-- **Pile.** Python, uv, pydantic-ai, Pydantic, LangChain, Chroma, nomic-embed-text, Three.js, Docker Compose.
+- **Hébergement.** Conteneur Docker sur un serveur de l'école depuis juillet 2026, joignable seulement par le VPN de l'école ; pas de démo publique.
+- **Modèles.** Le serveur Ollama partagé de l'école. Les modèles tournaient sur processeur en août 2026 ; le 16 novembre 2026, le serveur les chargeait sur GPU. Ces latences ne disent rien d'un casque.
+
+## Limites et suite
+
+- Les résultats ne sont pas publiés ici : les questions et les scores appartiennent à l'école.
+- Pas encore fait : archiver le texte exact de la consigne avec chaque série, répéter une question pour mesurer la variance, garder la sortie brute des échecs complets.
+
+## Pile technique
+
+Python, uv, pydantic-ai, Pydantic, LangChain, Chroma, nomic-embed-text, Three.js, Docker Compose.
 
 ---
 
 **Anthony Hunt** · [ingevision.cloud](https://ingevision.cloud/?p=banc-slm) · [LinkedIn](https://www.linkedin.com/in/anthony-hunt-3948a9196) · [GitHub](https://github.com/anthohunt)
-
-Le code, les questions et les résultats sont privés, dans le dépôt de l'école.
