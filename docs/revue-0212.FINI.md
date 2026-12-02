@@ -1,7 +1,7 @@
 # Revue 02/12/2026 : slm-benchmark-showcase, bilan
 
 - Branche : https://github.com/anthohunt/slm-benchmark-showcase/tree/revue-0212 (rien n'a été fusionné dans `main`)
-- Run CI vert : https://github.com/anthohunt/slm-benchmark-showcase/actions/runs/46907895099 (vérifications, 5 tests pytest, liens externes vérifiés par lychee)
+- Run CI vert : https://github.com/anthohunt/slm-benchmark-showcase/actions/runs/46908166773 (vérifications, 5 tests pytest, liens externes vérifiés par lychee)
 - Audit complet : [audit-0212.md](audit-0212.md)
 
 ## Ce qui a changé sur la branche
