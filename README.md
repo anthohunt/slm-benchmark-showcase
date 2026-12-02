@@ -2,6 +2,8 @@
 
 # Small-model benchmark
 
+[![checks](https://github.com/anthohunt/slm-benchmark-showcase/actions/workflows/checks.yml/badge.svg)](https://github.com/anthohunt/slm-benchmark-showcase/actions/workflows/checks.yml)
+
 **The same 28 questions for every small language model (SLM), scored by fixed rules, with no human or LLM judge.** Built to choose a model for an agent that runs on a VR headset or a phone.
 
 > **Showcase repository.** The code, the full question set and the results are private, in the school's repository. This page describes the bench; the preview below shows a few question titles and scores from recorded runs.

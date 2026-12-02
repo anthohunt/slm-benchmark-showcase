@@ -2,6 +2,8 @@
 
 # Banc d'évaluation de petits modèles
 
+[![checks](https://github.com/anthohunt/slm-benchmark-showcase/actions/workflows/checks.yml/badge.svg)](https://github.com/anthohunt/slm-benchmark-showcase/actions/workflows/checks.yml)
+
 **Les mêmes 28 questions pour chaque petit modèle de langage (SLM), notées par des règles fixes, sans juge humain ni juge LLM.** Construit pour choisir le modèle d'un agent qui tourne sur un casque de réalité virtuelle ou un téléphone.
 
 > **Dépôt vitrine.** Le code, le jeu complet de questions et les résultats sont privés, dans le dépôt de l'école. Cette page décrit le banc ; l'aperçu ci-dessous montre quelques intitulés de questions et scores de séries enregistrées.
